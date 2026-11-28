@@ -396,3 +396,16 @@ body { font-size: 1rem; line-height: 1.55; }
 .visor-scroll { flex: 1; overflow: auto; padding: 0 1rem; -webkit-overflow-scrolling: touch; }
 .visor-scroll img { display: block; margin: 0 auto; min-width: 900px; width: 100%; max-width: 1400px; border-radius: 12px; }
 @media (min-width: 1000px) { .visor-scroll img { min-width: 0; } }
+
+/* ---------- Corrección: nada puede ensanchar la columna en celular ---------- */
+.ficha-proyecto { grid-template-columns: minmax(0, 1fr); }
+.ficha-proyecto > * { min-width: 0; }
+@media (min-width: 1024px) { .ficha-proyecto { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } }
+.marco-wrap { min-width: 0; max-width: 100%; }
+.pestanas { max-width: 100%; }
+html, body { overflow-x: clip; }
+@media (max-width: 420px) {
+  .barra { padding: .35rem .4rem .35rem .9rem; }
+  .barra-logo { font-size: 1rem; }
+  .barra ul a { padding: .4rem .65rem; font-size: .88rem; }
+}
