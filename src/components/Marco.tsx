@@ -8,10 +8,6 @@ export default function Marco({ id, nombre, href, capturas }: { id: string; nomb
   return (
     <div className="marco-wrap">
       <a href={href} target="_blank" rel="noopener noreferrer" className="marco" aria-label={`Abrir ${nombre}`}>
-        <span className="marco-barra" aria-hidden="true">
-          <i /><i /><i />
-          <em>{href.replace('https://', '')}</em>
-        </span>
         <span className="marco-vacio">Captura pendiente</span>
       </a>
       <Pantalla tipo={id} />

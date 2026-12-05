@@ -29,10 +29,6 @@ export default function Galeria({ capturas, nombre }: { capturas: Captura[]; nom
   return (
     <div className="marco-wrap">
       <div className="marco marco-galeria">
-        <span className="marco-barra" aria-hidden="true">
-          <i /><i /><i />
-          <em>{c.url}</em>
-        </span>
         <button type="button" className="marco-boton" onClick={() => setAbierta(true)} aria-label={`Ampliar captura: ${c.titulo}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={c.src} src={c.src} alt={`${nombre}: ${c.titulo}`} className="marco-img cambia" loading="lazy" />

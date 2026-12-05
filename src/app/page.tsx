@@ -104,7 +104,7 @@ export default function Home() {
       <section id="proyectos" className="contenedor seccion scroll-mt-4">
         <h2 className="h2-seccion">Proyectos funcionando</h2>
         <p className="sub-seccion">
-          Proyectos que desarrollé para clientes reales, desde el relevamiento hasta dejarlos online. Cada uno resuelve un problema distinto: abrilos y probalos.
+          Proyectos que desarrollé para clientes reales, desde el relevamiento hasta dejarlos online. Podés ver la web pública de cada uno; los paneles de administración que aparecen en las capturas son privados de cada cliente.
         </p>
 
         <div className="mt-10 space-y-8">
