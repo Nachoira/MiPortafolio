@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 type Captura = { src: string; titulo: string; url: string; vertical?: boolean };
@@ -9,6 +9,24 @@ export default function Galeria({ capturas, nombre }: { capturas: Captura[]; nom
   const [i, setI] = useState(0);
   const [abierta, setAbierta] = useState(false);
   const c = capturas[i];
+  const [pausa, setPausa] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const raiz = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = raiz.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (capturas.length < 2 || abierta || pausa || !visible) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setTimeout(() => setI((x) => (x + 1) % capturas.length), 3500);
+    return () => clearTimeout(t);
+  }, [i, abierta, pausa, visible, capturas.length]);
 
   useEffect(() => {
     if (!abierta) return;
@@ -27,7 +45,7 @@ export default function Galeria({ capturas, nombre }: { capturas: Captura[]; nom
   }, [abierta, capturas.length]);
 
   return (
-    <div className="marco-wrap">
+    <div className="marco-wrap" ref={raiz} onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)} onTouchStart={() => setPausa(true)} onTouchEnd={() => setTimeout(() => setPausa(false), 6000)}>
       <div className="marco marco-galeria">
         <button type="button" className="marco-boton" onClick={() => setAbierta(true)} aria-label={`Ampliar captura: ${c.titulo}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
