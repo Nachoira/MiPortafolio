@@ -30,7 +30,7 @@ function WhatsApp() {
 
 const trayectoria = [
   { cuando: '2026 - presente', donde: 'Desarrollador web freelance', que: 'Software a medida para empresas de Concepción, Tucumán.' },
-  { cuando: 'Egreso previsto 2027', donde: 'Universidad Santo Tomás de Aquino', que: 'Tecnicatura en Desarrollo y Calidad de Software. Dos materias restantes.' },
+  { cuando: 'Egreso previsto 2027', donde: 'Universidad Santo Tomás de Aquino', que: 'Tecnicatura en Desarrollo y Calidad de Software. Estudiante avanzado, 3 materias restantes.' },
   { cuando: 'Título obtenido', donde: 'Maestro Mayor de Obras', que: 'Formación técnica previa.' },
 ];
 
@@ -138,11 +138,13 @@ export default function Home() {
                   ))}
                 </ul>
 
-                <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="btn btn-azul mt-7">
-                  {p.link.texto} <Externo />
-                </a>
+                {p.link && (
+                  <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="btn btn-azul mt-7">
+                    {p.link.texto} <Externo />
+                  </a>
+                )}
               </div>
-              <Marco id={p.id} nombre={p.nombre} href={p.link.href} capturas={p.capturas} />
+              <Marco id={p.id} nombre={p.nombre} href={p.link?.href ?? '#'} capturas={p.capturas} />
             </article>
           ))}
         </div>

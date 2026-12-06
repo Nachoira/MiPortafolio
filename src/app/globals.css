@@ -409,3 +409,7 @@ html, body { overflow-x: clip; }
   .barra-logo { font-size: 1rem; }
   .barra ul a { padding: .4rem .65rem; font-size: .88rem; }
 }
+
+.marco-img.vertical { width: auto; max-width: 100%; max-height: 30rem; margin: 0 auto; background: #f3f5f7; }
+.marco-boton:has(.vertical) { background: #f3f5f7; }
+@media (max-width: 640px) { .marco-img.vertical { max-height: 26rem; } }

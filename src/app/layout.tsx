@@ -10,7 +10,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Ignacio Iramain | Software a medida para tu empresa',
   description:
-    'Desarrollador full stack en Concepción, Tucumán. Software a medida para empresas de cualquier rubro: sistemas de gestión, aplicaciones web, automatizaciones e integraciones.',
+    'Desarrollador junior de sistemas a medida en Concepción, Tucumán. Software a medida para empresas de cualquier rubro: sistemas de gestión, aplicaciones web, automatizaciones e integraciones.',
   openGraph: {
     title: 'Ignacio Iramain | Software a medida para tu empresa',
     description:

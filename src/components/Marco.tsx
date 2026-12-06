@@ -1,7 +1,7 @@
 import Galeria from './Galeria';
 import Pantalla from './Pantalla';
 
-type Captura = { src: string; titulo: string; url: string };
+type Captura = { src: string; titulo: string; url: string; vertical?: boolean };
 
 export default function Marco({ id, nombre, href, capturas }: { id: string; nombre: string; href: string; capturas: Captura[] }) {
   if (capturas.length > 0) return <Galeria capturas={capturas} nombre={nombre} />;

@@ -5,7 +5,7 @@ export const contacto = {
   whatsapp:
     'https://wa.me/5493865575938?text=' +
     encodeURIComponent('Hola Ignacio, vi tu portfolio y quiero consultarte por un desarrollo para mi empresa.'),
-  linkedin: 'https://www.linkedin.com/in/ignacio-iramain-634b3633b',
+  linkedin: 'https://www.linkedin.com/in/ignacio-iram%C3%ADn-634b3633b',
   cvPrincipal: '/cv/cv-ignacio-iramain.pdf',
   cvTecnico: '/cv/cv-ignacio-iramain-tecnico.pdf',
 };
@@ -19,8 +19,8 @@ export type Proyecto = {
   solucion: string;
   puntos: string[];
   stack: string[];
-  link: { href: string; texto: string };
-  capturas: { src: string; titulo: string; url: string }[];
+  link?: { href: string; texto: string };
+  capturas: { src: string; titulo: string; url: string; vertical?: boolean }[];
 };
 
 export const proyectos: Proyecto[] = [
@@ -28,19 +28,21 @@ export const proyectos: Proyecto[] = [
     id: 'concepcion',
     nombre: 'Concepción Tecnología',
     etiqueta: 'Desarrollado para un cliente',
-    tipo: 'Tienda online, bot de WhatsApp y sistema de gestión',
+    tipo: 'Tienda online y sistema de gestión',
     problema:
-      'Un comercio de electrónica que vende por mayor y por menor recibía consultas de precios y stock a todas horas, y llevaba la caja y el inventario a mano.',
+      'Un comercio de electrónica que vende por mayor y por menor vendía solo en el local y llevaba la caja, el stock y los pedidos a proveedores a mano.',
     solucion:
-      'Una tienda online con panel de administración, un bot que atiende consultas por WhatsApp aunque el local esté cerrado, y un sistema de gestión para el mostrador con caja, stock, proveedores y clientes.',
+      'Una tienda online minorista y mayorista con panel de administración, y un sistema de gestión para el mostrador con caja, stock, proveedores, clientes y contabilidad.',
     puntos: [
-      'El bot busca productos, responde por categoría y avisa si el local está cerrado.',
+      'Tienda con precios minoristas y mayoristas; el mayorista requiere registro.',
       'El stock se carga sacándole una foto a la mercadería, con IA (Gemini).',
       'Los pedidos a proveedores salen armados por WhatsApp.',
     ],
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Neon', 'Cloudinary', 'WhatsApp API', 'Gemini API', 'Vercel', 'Render'],
     link: { href: 'https://concepciontecnologia.vercel.app', texto: 'Ver la web pública' },
     capturas: [
+      { src: '/proyectos/concepcion-9.jpg', titulo: 'Tienda online (celular)', url: '', vertical: true },
+      { src: '/proyectos/concepcion-10.jpg', titulo: 'Tienda mayorista (celular)', url: '', vertical: true },
       { src: '/proyectos/concepcion-1.jpg', titulo: 'Resumen de caja', url: '' },
       { src: '/proyectos/concepcion-2.jpg', titulo: 'Punto de venta', url: '' },
       { src: '/proyectos/concepcion-3.jpg', titulo: 'Artículos y stock', url: '' },
@@ -49,6 +51,28 @@ export const proyectos: Proyecto[] = [
       { src: '/proyectos/concepcion-6.jpg', titulo: 'Pedido por WhatsApp', url: '' },
       { src: '/proyectos/concepcion-7.jpg', titulo: 'Pedidos de la tienda', url: '' },
       { src: '/proyectos/concepcion-8.jpg', titulo: 'Panel principal', url: '' },
+    ],
+  },
+  {
+    id: 'bot',
+    nombre: 'Bot de WhatsApp para atención de clientes',
+    etiqueta: 'Desarrollado para un cliente · Concepción Tecnología',
+    tipo: 'Atención automática por WhatsApp Business API',
+    problema:
+      'El comercio recibía consultas de precios y stock a todas horas, también fuera del horario de atención, y cada una había que contestarla a mano.',
+    solucion:
+      'Un bot en la cuenta de empresa de WhatsApp que recibe al cliente, le informa horarios y ubicación, busca productos por nombre y responde con precio, stock y el link directo a la tienda.',
+    puntos: [
+      'Bienvenida con horarios, ubicación en el mapa e instrucciones de uso.',
+      'Búsqueda de productos escribiendo el nombre, con precio, stock y link al producto.',
+      'Detección del horario de atención del local.',
+      'Cierre automático cuando el cliente deja de responder.',
+    ],
+    stack: ['Node.js', 'WhatsApp API', 'PostgreSQL', 'Neon', 'Render'],
+    capturas: [
+      { src: '/proyectos/bot-1.jpg', titulo: 'Bienvenida y horarios', url: '', vertical: true },
+      { src: '/proyectos/bot-2.jpg', titulo: 'Búsqueda de productos', url: '', vertical: true },
+      { src: '/proyectos/bot-3.jpg', titulo: 'Links y cierre', url: '', vertical: true },
     ],
   },
   {

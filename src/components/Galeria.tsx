@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-type Captura = { src: string; titulo: string; url: string };
+type Captura = { src: string; titulo: string; url: string; vertical?: boolean };
 
 export default function Galeria({ capturas, nombre }: { capturas: Captura[]; nombre: string }) {
   const [i, setI] = useState(0);
@@ -31,7 +31,7 @@ export default function Galeria({ capturas, nombre }: { capturas: Captura[]; nom
       <div className="marco marco-galeria">
         <button type="button" className="marco-boton" onClick={() => setAbierta(true)} aria-label={`Ampliar captura: ${c.titulo}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img key={c.src} src={c.src} alt={`${nombre}: ${c.titulo}`} className="marco-img cambia" loading="lazy" />
+          <img key={c.src} src={c.src} alt={`${nombre}: ${c.titulo}`} className={c.vertical ? "marco-img cambia vertical" : "marco-img cambia"} loading="lazy" />
           <span className="lupa" aria-hidden="true">Tocar para ampliar</span>
         </button>
       </div>
