@@ -41,8 +41,7 @@ export const proyectos: Proyecto[] = [
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Neon', 'Cloudinary', 'WhatsApp API', 'Gemini API', 'Vercel', 'Render'],
     link: { href: 'https://concepciontecnologia.vercel.app', texto: 'Ver la web pública' },
     capturas: [
-      { src: '/proyectos/concepcion-9.jpg', titulo: 'Tienda online (celular)', url: '', vertical: true },
-      { src: '/proyectos/concepcion-10.jpg', titulo: 'Tienda mayorista (celular)', url: '', vertical: true },
+      { src: '/proyectos/concepcion-tienda.jpg', titulo: 'Tienda online', url: '' },
       { src: '/proyectos/concepcion-1.jpg', titulo: 'Resumen de caja', url: '' },
       { src: '/proyectos/concepcion-2.jpg', titulo: 'Punto de venta', url: '' },
       { src: '/proyectos/concepcion-3.jpg', titulo: 'Artículos y stock', url: '' },
